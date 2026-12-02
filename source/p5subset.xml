@@ -7,7 +7,7 @@
       </titleStmt>
       <editionStmt>
         <edition>P5 <ref target="#ABTEI4">Version</ref> <ref target="../../readme-4.13.0.html">4.13.0a</ref>. Last updated on
-        <date when="2026-11-24">24th November 2026</date>, revision <ref target="https://github.com/TEIC/TEI/commit/8c3cb3ef6">8c3cb3ef6</ref></edition>
+        <date when="2026-12-02">2nd December 2026</date>, revision <ref target="https://github.com/TEIC/TEI/commit/959e95a00">959e95a00</ref></edition>
       </editionStmt>
       <publicationStmt>
         <distributor>TEI Consortium</distributor>
@@ -47415,6 +47415,7 @@ source.</p>
     <memberOf key="att.global"/>
     <memberOf key="att.placement"/>
     <memberOf key="att.spanning"/>
+    <memberOf key="att.written"/>
     <memberOf key="model.global"/>
     </classes>
   <content>
@@ -69363,7 +69364,7 @@ déclaration de même nom dans la définition courante.</desc>
           <sch:rule context="tei:constraintSpec[ @mode = ('add','replace')  or  not( @mode ) ]">
             <sch:assert test="@scheme">
             The @scheme attribute of &lt;constraintSpec&gt; is required when the @mode is
-            <sch:value-of select="if (@mode) then concat('&#34;',@mode,'&#34;') else 'not specified'"/>
+            <sch:value-of select="if (@mode) then concat('&quot;',@mode,'&quot;') else 'not specified'"/>
             (here on "<sch:value-of select="@ident"/>").</sch:assert>
           </sch:rule>
         </constraint>
