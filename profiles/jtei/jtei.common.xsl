@@ -423,13 +423,13 @@
   <xsl:function name="local:get.label.number">
     <xsl:param name="node"/>
     <xsl:choose>
-      <xsl:when test="$node/self::tei:div[@type eq 'appendix']"><xsl:for-each select="$docRoot//tei:div[@type eq 'appendix'][deep-equal((@*|node()), $node/(@*|node()))]"><xsl:number count="tei:div[@type eq 'appendix'][tei:head]" level="multiple"/></xsl:for-each></xsl:when>
-      <xsl:when test="$node/self::tei:div"><xsl:for-each select="$docRoot//tei:div[deep-equal((@*|node()), $node/(@*|node()))]"><xsl:number count="tei:div[tei:head]" level="multiple"/></xsl:for-each></xsl:when>
-      <xsl:when test="$node/self::tei:figure[tei:graphic]"><xsl:for-each select="$docRoot//tei:figure[tei:graphic][deep-equal((@*|node()), $node/(@*|node()))]"><xsl:number count="tei:figure[tei:head[not(@type='license')]][tei:graphic]" level="any"/></xsl:for-each></xsl:when>
-      <xsl:when test="$node/self::tei:figure[tei:eg|eg:egXML]"><xsl:for-each select="$docRoot//tei:figure[tei:eg|eg:egXML][deep-equal((@*|node()), $node/(@*|node()))]"><xsl:number count="tei:figure[tei:head[not(@type='license')]][tei:eg|eg:egXML]" level="any"/></xsl:for-each></xsl:when>
-      <xsl:when test="$node/self::tei:note"><xsl:for-each select="$docRoot//tei:note[deep-equal((@*|node()), $node/(@*|node()))]"><xsl:value-of select="local:get.note.nr(.)"/></xsl:for-each></xsl:when>
+      <xsl:when test="$node/self::tei:div[@type eq 'appendix']"><xsl:number select="$node" count="tei:div[@type eq 'appendix'][tei:head]" level="multiple"/></xsl:when>
+      <xsl:when test="$node/self::tei:div"><xsl:number select="$node" count="tei:div[tei:head]" level="multiple"/></xsl:when>
+      <xsl:when test="$node/self::tei:figure[tei:graphic]"><xsl:number select="$node" count="tei:figure[tei:head[not(@type='license')]][tei:graphic]" level="any"/></xsl:when>
+      <xsl:when test="$node/self::tei:figure[tei:eg|eg:egXML]"><xsl:number select="$node" count="tei:figure[tei:head[not(@type='license')]][tei:eg|eg:egXML]" level="any"/></xsl:when>
+      <xsl:when test="$node/self::tei:note"><xsl:value-of select="local:get.note.nr($node)"/></xsl:when>
       <xsl:otherwise>
-        <xsl:for-each select="$docRoot//*[deep-equal((@*|node()), $node/(@*|node()))]"><xsl:number count="*[name() eq $node/name()][tei:head]" level="any"/></xsl:for-each></xsl:otherwise>
+        <xsl:number select="$node" count="*[name() eq $node/name()][tei:head]" level="any"/></xsl:otherwise>
     </xsl:choose>
   </xsl:function>
   
