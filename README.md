@@ -18,7 +18,7 @@ In particular, Stylesheets assume that you use `ant` version 1.9.x+. If for some
 
 To work with the Stylesheets, you can:
 
-* Install the TEI environment locally: Somewhat dated information on this is available at [Using the TEI GitHub Repository](https://old.tei-c.org/guidelines/p5/using-the-tei-github-repository/)
+* Install the TEI environment locally: Somewhat dated information on this is available at [Using the TEI GitHub Repository](https://tei-c.org/guidelines/p5/using-the-tei-github-repository/)
 * (Recommended): avoid the local installation and work with the up-to-date pre-built test environment in Docker, described in <https://tei-c.org/documentation/tcw32/>
 
 ## Usage
